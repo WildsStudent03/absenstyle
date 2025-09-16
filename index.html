@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Sistem Absensi OSIS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="assets/common.css">
+</head>
+<body class="bg-slate-900 min-h-screen flex items-center justify-center p-4">
+    <div class="login-card w-full max-w-md bg-slate-800 rounded-xl shadow-2xl border border-slate-700 p-8 opacity-0 transform translate-y-8">
+        <div class="text-center mb-8">
+            <h1 class="text-3xl font-bold text-white mb-2 typing-text">Login Sistem Absensi OSIS</h1>
+            <p class="text-slate-400">Masuk ke akun Anda</p>
+        </div>
+        
+        <form id="loginForm" class="space-y-6">
+            <div>
+                <label class="block text-sm font-medium text-slate-300 mb-2">Email/NIS</label>
+                <input type="text" id="emailNis" class="w-full px-4 py-3 bg-slate-700 border border-slate-600 rounded-lg text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-400 focus:border-transparent transition-all" placeholder="Masukkan email atau NIS" required>
+            </div>
+            
+            <div>
+                <label class="block text-sm font-medium text-slate-300 mb-2">Password</label>
+                <input type="password" id="password" class="w-full px-4 py-3 bg-slate-700 border border-slate-600 rounded-lg text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-400 focus:border-transparent transition-all" placeholder="Masukkan password" required>
+            </div>
+            
+            <button type="submit" class="w-full bg-gradient-to-r from-cyan-400 to-purple-500 text-white font-semibold py-3 px-4 rounded-lg hover:shadow-lg hover:shadow-cyan-400/25 transition-all duration-300 transform hover:scale-105">
+                Login
+            </button>
+        </form>
+        
+        <div class="mt-6 text-center">
+            <p class="text-slate-400">Belum punya akun? 
+                <a href="register.html" class="text-cyan-400 hover:text-cyan-300 transition-colors">Daftar di sini</a>
+            </p>
+        </div>
+    </div>
+    
+    <script src="assets/common.js"></script>
+    <script>
+        // Login form handler
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const emailNis = document.getElementById('emailNis').value;
+            const password = document.getElementById('password').value;
+            
+            // Simulasi login
+            if (emailNis && password) {
+                // Demo users
+                if (emailNis === 'admin' || emailNis === 'admin@osis.com') {
+                    localStorage.setItem('userRole', 'admin');
+                    localStorage.setItem('userName', 'Admin OSIS');
+                    window.location.href = 'dashboard-admin.html';
+                } else {
+                    localStorage.setItem('userRole', 'member');
+                    localStorage.setItem('userName', 'Anggota OSIS');
+                    localStorage.setItem('userNis', emailNis);
+                    window.location.href = 'dashboard-member.html';
+                }
+            }
+        });
+    </script>
+</body>
+</html>
